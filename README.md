@@ -18,15 +18,38 @@ Stillframe is a first-person puzzle set in a floating garden. Point an instant c
 
 Touch play has an on-screen thumbstick, drag-to-look, and buttons for using the camera and prints.
 
-## Build process
+## How the photo mechanic works
 
-I started with the question of whether a photograph could change a 3D world. The shutter captures a square image along with depth and object visibility. The game clips meshes to the camera's view and stores that geometry with the print.
+1. **Capture the view.** The shutter uses a square view frustum. The engine renders the exposure and a separate sky layer, then reads visibility and depth to track which objects and surfaces the photograph actually saw.
+2. **Keep geometry with the print.** Candidate meshes are clipped to the view volume. The print stores their geometry and transforms in camera-relative coordinates along with its image and material data. This is what lets a photograph become part of the playable scene.
+3. **Project it back into the garden.** Placement builds a target transform from the current camera, preview framing, and print rotation. The engine clips scene geometry in the destination volume and adds eligible parts of the photographed geometry to render and collision state. Each placement records changes so undo can restore the previous scene.
+4. **Build puzzles around the tool.** The garden provides positions where the same operation can bridge a gap or reveal a route. The project’s early build discussion focused on making that cause and effect obvious enough to understand from a short clip.
 
-Placing the print transforms the captured pieces into the new view and gives the solid surfaces collision. The placement also records the changes it made so undo can restore the scene. I built the garden puzzles around a simple result you can see right away, like a photograph becoming a path across a gap.
+## Find your way around the code
 
-## What I learned
+| File | Responsibility |
+| --- | --- |
+| [stillframe/dist/engine.js](stillframe/dist/engine.js) | First-person movement, capture, visibility, mesh clipping, placement, and undo |
+| [stillframe/dist/world.js](stillframe/dist/world.js) | Garden layout, scenery, and puzzle objects |
+| [stillframe/dist/camera.js](stillframe/dist/camera.js) | First-person camera prop and its presentation |
+| [stillframe/dist/ui.js](stillframe/dist/ui.js) and [map.js](stillframe/dist/map.js) | Inventory, prompts, pause, accessibility controls, and garden map |
+| [stillframe/tools/standalone.mjs](stillframe/tools/standalone.mjs) | Bundles the modular game and its assets into the top-level HTML |
 
-I learned to think about a camera as a way to select geometry. What the player sees in a print, which parts of a mesh fit inside the frame, and what should be walkable each need their own rules. A single bridge is a good way to see whether those rules agree.
+## Run, rebuild, and check a change
+
+Open the top-level [index.html](index.html) in a WebGL-capable browser for the bundled version. To edit the modular version, serve its directory over HTTP from the repository root:
+
+```sh
+python3 -m http.server 8000 --bind 127.0.0.1 --directory stillframe/dist
+```
+
+Open `http://127.0.0.1:8000/`. After making and testing a source change, use Node.js to regenerate the published artifact:
+
+```sh
+node stillframe/tools/standalone.mjs
+```
+
+GitHub Pages serves the root bundle from `main`, so commit both the module changes and the regenerated `index.html` when shipping a game change. Smoke-test both versions by entering the garden, taking a photo, placing a path across a gap, walking onto it, and undoing the placement. Check a rotated print and touch controls when they are affected.
 
 ## Gameplay preview
 
