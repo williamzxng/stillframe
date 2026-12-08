@@ -53,6 +53,4 @@ GitHub Pages serves the root bundle from `main`, so commit both the module chang
 
 ## Gameplay preview
 
-[![Stillframe — The Lightwell Observatory gameplay preview](https://pbs.twimg.com/amplify_video_thumb/2123816749057646592/img/Juc-S_NQGfDgOxcq.jpg)](https://x.com/willz4400/status/2123817426638995782)
-
-[Watch the original recording on X](https://x.com/willz4400/status/2123817426638995782).
+https://github.com/user-attachments/assets/ac98a4f1-8800-45a8-95a3-674ab77fd8e4
