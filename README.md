@@ -1,6 +1,6 @@
 # Stillframe — The Lightwell Observatory
 
-[Play Stillframe](https://williamzxng.github.io/stillframe/)
+[Play Stillframe](https://williamzxng.github.io/stillframe/) · [Watch the demo clip on X](https://x.com/willz4400/status/2123817426638995782)
 
 Explore a floating garden with an instant camera. Photograph part of the scenery, then place the print to make a path you can walk on. The goal is to reach the observatory dome.
 
